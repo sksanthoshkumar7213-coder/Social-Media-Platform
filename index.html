@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect - Mini Social Media</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-select {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 15px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .post-form textarea:focus {
+            border-color: #667eea;
+        }
+
+        .post-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .post-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .post {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .post-content {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid #e1e8ed;
+            padding-top: 15px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            background: #f7f9fa;
+        }
+
+        .action-btn.liked {
+            color: #e1306c;
+            background: rgba(225, 48, 108, 0.1);
+        }
+
+        .comments-section {
+            margin-top: 15px;
+            border-top: 1px solid #e1e8ed;
+            padding-top: 15px;
+        }
+
+        .comment {
+            background: #f7f9fa;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .comment-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .users-list {
+            margin-bottom: 20px;
+        }
+
+        .users-list h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #f7f9fa;
+        }
+
+        .user-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .follow-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .follow-btn.following {
+            background: #28a745;
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stats h3 {
+            margin-bottom: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">SocialConnect</div>
+            <div class="user-info">
+                <select class="user-select" id="currentUser">
+                    <option value="john">John Doe</option>
+                    <option value="jane">Jane Smith</option>
+                    <option value="mike">Mike Johnson</option>
+                    <option value="sarah">Sarah Wilson</option>
+                </select>
+                <div class="profile-pic" id="currentUserPic">JD</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="stats">
+                    <h3>Your Stats</h3>
+                    <div class="stat-item">
+                        <span>Posts:</span>
+                        <span id="userPostCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Following:</span>
+                        <span id="userFollowingCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Followers:</span>
+                        <span id="userFollowerCount">0</span>
+                    </div>
+                </div>
+
+                <div class="users-list">
+                    <h3>Suggested Users</h3>
+                    <div id="usersList"></div>
+                </div>
+            </aside>
+
+            <main class="feed">
+                <div class="post-form">
+                    <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+                    <button class="post-btn" onclick="createPost()">Post</button>
+                </div>
+                
+                <div id="postsContainer"></div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Sample data structure
+        let users = {
+            john: { name: 'John Doe', initials: 'JD', followers: [], following: [] },
+            jane: { name: 'Jane Smith', initials: 'JS', followers: [], following: [] },
+            mike: { name: 'Mike Johnson', initials: 'MJ', followers: [], following: [] },
+            sarah: { name: 'Sarah Wilson', initials: 'SW', followers: [], following: [] }
+        };
+
+        let posts = [];
+        let currentUser = 'john';
+        let postIdCounter = 1;
+
+        // Initialize the app
+        function init() {
+            updateCurrentUser();
+            renderUsersList();
+            renderPosts();
+            updateStats();
+            
+            // Add some sample posts
+            if (posts.length === 0) {
+                addSamplePosts();
+            }
+        }
+
+        function addSamplePosts() {
+            posts.push({
+                id: postIdCounter++,
+                author: 'jane',
+                content: 'Beautiful sunset today! 🌅 Nature never fails to amaze me.',
+                timestamp: new Date(Date.now() - 3600000),
+                likes: ['mike'],
+                comments: [
+                    { author: 'mike', content: 'Stunning photo!', timestamp: new Date(Date.now() - 3000000) }
+                ]
+            });
+
+            posts.push({
+                id: postIdCounter++,
+                author: 'mike',
+                content: 'Just finished reading an amazing book about artificial intelligence. The future is fascinating! 🤖',
+                timestamp: new Date(Date.now() - 7200000),
+                likes: ['jane', 'sarah'],
+                comments: [
+                    { author: 'sarah', content: 'Which book was it?', timestamp: new Date(Date.now() - 6000000) },
+                    { author: 'mike', content: '"Life 3.0" by Max Tegmark', timestamp: new Date(Date.now() - 5400000) }
+                ]
+            });
+            
+            renderPosts();
+        }
+
+        function updateCurrentUser() {
+            const select = document.getElementById('currentUser');
+            currentUser = select.value;
+            const userPic = document.getElementById('currentUserPic');
+            userPic.textContent = users[currentUser].initials;
+            updateStats();
+        }
+
+        function updateStats() {
+            const userPosts = posts.filter(p => p.author === currentUser);
+            document.getElementById('userPostCount').textContent = userPosts.length;
+            document.getElementById('userFollowingCount').textContent = users[currentUser].following.length;
+            document.getElementById('userFollowerCount').textContent = users[currentUser].followers.length;
+        }
+
+        function renderUsersList() {
+            const container = document.getElementById('usersList');
+            container.innerHTML = '';
+            
+            Object.keys(users).forEach(userId => {
+                if (userId !== currentUser) {
+                    const user = users[userId];
+                    const isFollowing = users[currentUser].following.includes(userId);
+                    
+                    const userItem = document.createElement('div');
+                    userItem.className = 'user-item';
+                    userItem.innerHTML = `
+                        <div class="user-item-info">
+                            <div class="profile-pic">${user.initials}</div>
+                            <span>${user.name}</span>
+                        </div>
+                        <button class="follow-btn ${isFollowing ? 'following' : ''}" 
+                                onclick="toggleFollow('${userId}')">
+                            ${isFollowing ? 'Following' : 'Follow'}
+                        </button>
+                    `;
+                    container.appendChild(userItem);
+                }
+            });
+        }
+
+        function toggleFollow(userId) {
+            const following = users[currentUser].following;
+            const followers = users[userId].followers;
+            
+            if (following.includes(userId)) {
+                // Unfollow
+                users[currentUser].following = following.filter(id => id !== userId);
+                users[userId].followers = followers.filter(id => id !== currentUser);
+            } else {
+                // Follow
+                users[currentUser].following.push(userId);
+                users[userId].followers.push(currentUser);
+            }
+            
+            renderUsersList();
+            updateStats();
+        }
+
+        function createPost() {
+            const content = document.getElementById('postContent').value.trim();
+            if (!content) return;
+            
+            const post = {
+                id: postIdCounter++,
+                author: currentUser,
+                content: content,
+                timestamp: new Date(),
+                likes: [],
+                comments: []
+            };
+            
+            posts.unshift(post);
+            document.getElementById('postContent').value = '';
+            renderPosts();
+            updateStats();
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = '';
+            
+            posts.forEach(post => {
+                const postElement = createPostElement(post);
+                container.appendChild(postElement);
+            });
+        }
+
+        function createPostElement(post) {
+            const user = users[post.author];
+            const isLiked = post.likes.includes(currentUser);
+            const timeAgo = getTimeAgo(post.timestamp);
+            
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post';
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <div class="profile-pic">${user.initials}</div>
+                    <div>
+                        <strong>${user.name}</strong>
+                        <div style="font-size: 12px; color: #666;">${timeAgo}</div>
+                    </div>
+                </div>
+                <div class="post-content">${post.content}</div>
+                <div class="post-actions">
+                    <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                        ❤️ ${post.likes.length}
+                    </button>
+                    <button class="action-btn" onclick="toggleComments(${post.id})">
+                        💬 ${post.comments.length}
+                    </button>
+                </div>
+                <div class="comments-section" id="comments-${post.id}" style="display: none;">
+                    <div id="comments-list-${post.id}">
+                        ${post.comments.map(comment => `
+                            <div class="comment">
+                                <strong>${users[comment.author].name}:</strong> ${comment.content}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="comment-form">
+                        <input type="text" class="comment-input" id="comment-input-${post.id}" placeholder="Write a comment...">
+                        <button class="comment-btn" onclick="addComment(${post.id})">Post</button>
+                    </div>
+                </div>
+            `;
+            
+            return postDiv;
+        }
+
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            
+            if (post.likes.includes(currentUser)) {
+                post.likes = post.likes.filter(userId => userId !== currentUser);
+            } else {
+                post.likes.push(currentUser);
+            }
+            
+            renderPosts();
+        }
+
+        function toggleComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            commentsSection.style.display = commentsSection.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const content = input.value.trim();
+            if (!content) return;
+            
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            
+            post.comments.push({
+                author: currentUser,
+                content: content,
+                timestamp: new Date()
+            });
+            
+            input.value = '';
+            renderPosts();
+        }
+
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const diff = now - timestamp;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (days > 0) return `${days}d ago`;
+            if (hours > 0) return `${hours}h ago`;
+            if (minutes > 0) return `${minutes}m ago`;
+            return 'Just now';
+        }
+
+        // Event listeners
+        document.getElementById('currentUser').addEventListener('change', updateCurrentUser);
+
+        // Initialize the app when page loads
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
